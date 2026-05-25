@@ -5,6 +5,9 @@
 # https://shopify.dev/docs/api/usage/versioning
 api_version = "2026-04"
 
+# Default locale for the extension
+default_locale = "en"
+
 [[extensions]]
 name = "checkout-block"
 handle = "checkout-block"
@@ -41,9 +44,9 @@ key = "requestedFreeGift"
 # your extension. Learn more:
 # https://shopify.dev/docs/api/checkout-ui-extensions/latest/configuration#settings-definition
 
-# [extensions.settings]
-# [[extensions.settings.fields]]
-# key = "banner_title"
-# type = "single_line_text_field"
-# name = "Banner title"
-# description = "Enter a title for the banner"
+[extensions.settings]
+[[extensions.settings.fields]]
+key = "banner_image_url"
+type = "single_line_text_field"
+name = "Banner Image URL"
+description = "URL of the image to display in the checkout block"

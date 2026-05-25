@@ -1,18 +1,19 @@
-import '@shopify/ui-extensions/preact';
-import {render} from "preact";
+import "@shopify/ui-extensions/preact";
+import { render } from "preact";
 
-// 1. Export the extension
 export default async () => {
-  render(<Extension />, document.body)
+  render(<Extension />, document.body);
 };
 
 function Extension() {
-  // 2. Check instructions for feature availability
+  const settings = shopify.settings?.value ?? {};
+  const bannerImageUrl = settings.banner_image_url;
+
   if (!shopify.instructions.value.metafields.canSetCartMetafields) {
     return (
-      <s-banner heading="checkout-block" tone="warning">
-        {shopify.i18n.translate("metafieldChangesAreNotSupported")}
-      </s-banner>
+      <banner heading="checkout-block" tone="warning">
+        <text>Cart metafield changes are not supported in this checkout</text>
+      </banner>
     );
   }
 
@@ -23,27 +24,29 @@ function Extension() {
       appMetafield.metafield.key === "requestedFreeGift",
   );
 
-  // 3. Render a UI
   return (
-    <s-banner heading="checkout-block">
-      <s-stack gap="base">
-        <s-text>
-          {shopify.i18n.translate("welcome", {
-            target: <s-text type="emphasis">{shopify.extension.target}</s-text>,
-          })}
-        </s-text>
-        <s-checkbox
+    <banner heading="checkout-block">
+      <stack gap="base">
+        {bannerImageUrl && (
+          <img
+            src={bannerImageUrl}
+            alt="Checkout banner"
+            style={{ maxWidth: "100%", height: "auto" }}
+          />
+        )}
+        <text>Welcome to the extension!</text>
+        <checkbox
           checked={freeGiftRequested?.metafield?.value === "true"}
           onChange={onCheckboxChange}
-          label={shopify.i18n.translate("iWouldLikeAFreeGiftWithMyOrder")}
-        />
-      </s-stack>
-    </s-banner>
+        >
+          <text>I would like a free gift with my order</text>
+        </checkbox>
+      </stack>
+    </banner>
   );
 
   async function onCheckboxChange(event) {
     const isChecked = event.target.checked;
-    // 4. Call the API to modify checkout
     const result = await shopify.applyMetafieldChange({
       type: "updateCartMetafield",
       metafield: {

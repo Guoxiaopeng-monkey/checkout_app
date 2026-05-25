@@ -1,0 +1,107 @@
+# Learn more about configuring your checkout UI extension:
+# https://shopify.dev/docs/api/checkout-ui-extensions/latest/configuration
+
+api_version = "2026-04"
+
+# Default locale for the extension
+default_locale = "en"
+
+[[extensions]]
+name = "checkout-trust-banner"
+handle = "checkout-trust-banner"
+type = "ui_extension"
+uid = "8082ff3c-b0c2-9ea4-bb01-47e85a38312a0cf6ecd1"
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.reductions.render-after"
+
+[extensions.capabilities]
+api_access = true
+
+[extensions.settings]
+[[extensions.settings.fields]]
+key = "carousel_title"
+type = "single_line_text_field"
+name = "Carousel Title"
+description = "Title for the carousel section"
+
+# Carousel Items (3 items)
+[[extensions.settings.fields]]
+key = "carousel_item_1_title"
+type = "single_line_text_field"
+name = "Carousel Item 1 - Title"
+
+[[extensions.settings.fields]]
+key = "carousel_item_1_description"
+type = "multi_line_text_field"
+name = "Carousel Item 1 - Description"
+
+[[extensions.settings.fields]]
+key = "carousel_item_1_rating"
+type = "number_integer"
+name = "Carousel Item 1 - Star Rating (1-5)"
+
+[[extensions.settings.fields]]
+key = "carousel_item_2_title"
+type = "single_line_text_field"
+name = "Carousel Item 2 - Title"
+
+[[extensions.settings.fields]]
+key = "carousel_item_2_description"
+type = "multi_line_text_field"
+name = "Carousel Item 2 - Description"
+
+[[extensions.settings.fields]]
+key = "carousel_item_2_rating"
+type = "number_integer"
+name = "Carousel Item 2 - Star Rating (1-5)"
+
+[[extensions.settings.fields]]
+key = "carousel_item_3_title"
+type = "single_line_text_field"
+name = "Carousel Item 3 - Title"
+
+[[extensions.settings.fields]]
+key = "carousel_item_3_description"
+type = "multi_line_text_field"
+name = "Carousel Item 3 - Description"
+
+[[extensions.settings.fields]]
+key = "carousel_item_3_rating"
+type = "number_integer"
+name = "Carousel Item 3 - Star Rating (1-5)"
+
+# Trust Icons (3 items)
+[[extensions.settings.fields]]
+key = "trust_icon_1_text"
+type = "single_line_text_field"
+name = "Trust Icon 1 - Text"
+
+[[extensions.settings.fields]]
+key = "trust_icon_1"
+type = "single_line_text_field"
+name = "Trust Icon 1 - Icon Name"
+description = "Icon name: lock, shield, truck, creditcard, return, support"
+
+[[extensions.settings.fields]]
+key = "trust_icon_2_text"
+type = "single_line_text_field"
+name = "Trust Icon 2 - Text"
+
+[[extensions.settings.fields]]
+key = "trust_icon_2"
+type = "single_line_text_field"
+name = "Trust Icon 2 - Icon Name"
+description = "Icon name: lock, shield, truck, creditcard, return, support"
+
+[[extensions.settings.fields]]
+key = "trust_icon_3_text"
+type = "single_line_text_field"
+name = "Trust Icon 3 - Text"
+
+[[extensions.settings.fields]]
+key = "trust_icon_3"
+type = "single_line_text_field"
+name = "Trust Icon 3 - Icon Name"
+description = "Icon name: lock, shield, truck, creditcard, return, support"
