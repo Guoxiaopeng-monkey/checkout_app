@@ -14,7 +14,8 @@ uid = "8082ff3c-b0c2-9ea4-bb01-47e85a38312a0cf6ecd1"
 
 [[extensions.targeting]]
 module = "./src/Checkout.jsx"
-target = "purchase.checkout.reductions.render-after"
+target = "purchase.checkout.block.render"
+default_placement = "ORDER_SUMMARY4"
 
 [extensions.capabilities]
 api_access = true

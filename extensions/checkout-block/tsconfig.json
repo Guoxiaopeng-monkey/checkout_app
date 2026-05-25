@@ -3,9 +3,9 @@
     "jsx": "react-jsx",
     "jsxImportSource": "preact",
     "target": "ES2020",
-    "checkJs": true,
+    "checkJs": false,
     "allowJs": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "esModuleInterop": true,
     "noEmit": true,
     "skipLibCheck": true

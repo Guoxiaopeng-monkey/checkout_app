@@ -5,57 +5,33 @@ export default async () => {
   render(<Extension />, document.body);
 };
 
+const DEFAULT_ASPECT_RATIO = "16/9";
+const ASPECT_RATIO_REGEX = /^\s*\d+(\.\d+)?\s*(\/\s*\d+(\.\d+)?\s*)?$/;
+
+function normalizeAspectRatio(value) {
+  if (typeof value !== "string") return DEFAULT_ASPECT_RATIO;
+  const trimmed = value.trim();
+  if (!trimmed) return DEFAULT_ASPECT_RATIO;
+  return ASPECT_RATIO_REGEX.test(trimmed) ? trimmed : DEFAULT_ASPECT_RATIO;
+}
+
 function Extension() {
   const settings = shopify.settings?.value ?? {};
   const bannerImageUrl = settings.banner_image_url;
+  const aspectRatio = normalizeAspectRatio(settings.banner_image_aspect_ratio);
 
-  if (!shopify.instructions.value.metafields.canSetCartMetafields) {
-    return (
-      <banner heading="checkout-block" tone="warning">
-        <text>Cart metafield changes are not supported in this checkout</text>
-      </banner>
-    );
+  if (!bannerImageUrl) {
+    return null;
   }
-
-  const freeGiftRequested = shopify.appMetafields.value.find(
-    (appMetafield) =>
-      appMetafield.target.type === "cart" &&
-      appMetafield.metafield.namespace === "$app" &&
-      appMetafield.metafield.key === "requestedFreeGift",
-  );
 
   return (
-    <banner heading="checkout-block">
-      <stack gap="base">
-        {bannerImageUrl && (
-          <img
-            src={bannerImageUrl}
-            alt="Checkout banner"
-            style={{ maxWidth: "100%", height: "auto" }}
-          />
-        )}
-        <text>Welcome to the extension!</text>
-        <checkbox
-          checked={freeGiftRequested?.metafield?.value === "true"}
-          onChange={onCheckboxChange}
-        >
-          <text>I would like a free gift with my order</text>
-        </checkbox>
-      </stack>
-    </banner>
+    <s-image
+      src={bannerImageUrl}
+      alt="Checkout banner"
+      inlineSize="fill"
+      aspectRatio={aspectRatio}
+      objectFit="contain"
+      loading="eager"
+    />
   );
-
-  async function onCheckboxChange(event) {
-    const isChecked = event.target.checked;
-    const result = await shopify.applyMetafieldChange({
-      type: "updateCartMetafield",
-      metafield: {
-        namespace: "$app",
-        key: "requestedFreeGift",
-        value: isChecked ? "true" : "false",
-        type: "boolean",
-      },
-    });
-    console.log("applyMetafieldChange result", result);
-  }
 }

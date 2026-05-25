@@ -50,3 +50,9 @@ key = "banner_image_url"
 type = "single_line_text_field"
 name = "Banner Image URL"
 description = "URL of the image to display in the checkout block"
+
+[[extensions.settings.fields]]
+key = "banner_image_aspect_ratio"
+type = "single_line_text_field"
+name = "Banner Image Aspect Ratio"
+description = "Image width/height ratio, e.g. 16/9, 3/1, 1200/300. Used to render at 100% width while preserving the image's original proportions. Default: 16/9."

@@ -1,22 +1,25 @@
 import '@shopify/ui-extensions/preact';
 import {render} from 'preact';
-import {useState} from 'preact/hooks';
+import {useState, useEffect} from 'preact/hooks';
 
 export default async () => {
   render(<Extension />, document.body);
 };
 
+const AUTO_PLAY_INTERVAL_MS = 4000;
+
 function StarRating({rating}) {
   return (
-    <s-grid gridTemplateColumns="repeat(5, auto)" gap="none">
+    <s-stack direction="inline" gap="none" alignItems="center">
       {[1, 2, 3, 4, 5].map((star) => (
         <s-icon
           key={star}
           type={star <= rating ? 'star-filled' : 'star'}
           size="small"
+          tone="warning"
         />
       ))}
-    </s-grid>
+    </s-stack>
   );
 }
 
@@ -32,7 +35,7 @@ function TrustIcon({iconName, text}) {
 
   return (
     <s-stack gap="small" alignItems="center">
-      <s-icon type={iconMap[iconName] || 'info'} size="base" />
+      <s-icon type={iconMap[iconName] || 'info'} size="base" tone="warning" />
       <s-text type="small">{text}</s-text>
     </s-stack>
   );
@@ -89,55 +92,19 @@ function Extension() {
     },
   ];
 
-  const goToPrev = () => {
-    setCurrentIndex((prev) => (prev === 0 ? carouselItems.length - 1 : prev - 1));
-  };
-
-  const goToNext = () => {
-    setCurrentIndex((prev) => (prev === carouselItems.length - 1 ? 0 : prev + 1));
-  };
+  useEffect(() => {
+    if (carouselItems.length <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % carouselItems.length);
+    }, AUTO_PLAY_INTERVAL_MS);
+    return () => clearInterval(interval);
+  }, [carouselItems.length]);
 
   return (
     <s-stack gap="base">
       {carouselTitle ? <s-heading>{carouselTitle}</s-heading> : null}
 
-      <s-box padding="base" border="base" borderRadius="base">
-        <s-stack gap="base">
-          <CarouselItem {...carouselItems[currentIndex]} />
-
-          <s-grid gridTemplateColumns="auto 1fr auto" alignItems="center" gap="base">
-            <s-button
-              variant="secondary"
-              accessibilityLabel="Previous item"
-              onClick={goToPrev}
-            >
-              <s-icon type="chevron-left" />
-            </s-button>
-            <s-grid gridTemplateColumns="repeat(3, auto)" gap="small" justifyItems="center">
-              {carouselItems.map((_, index) => (
-                <s-button
-                  key={index}
-                  variant="secondary"
-                  accessibilityLabel={`Go to item ${index + 1}`}
-                  onClick={() => setCurrentIndex(index)}
-                >
-                  <s-icon
-                    type={index === currentIndex ? 'check-circle-filled' : 'circle'}
-                    size="small"
-                  />
-                </s-button>
-              ))}
-            </s-grid>
-            <s-button
-              variant="secondary"
-              accessibilityLabel="Next item"
-              onClick={goToNext}
-            >
-              <s-icon type="chevron-right" />
-            </s-button>
-          </s-grid>
-        </s-stack>
-      </s-box>
+      <CarouselItem {...carouselItems[currentIndex]} />
 
       <s-box padding="base" border="base" borderRadius="base">
         <s-grid gridTemplateColumns="repeat(3, 1fr)" gap="base" justifyItems="center">
