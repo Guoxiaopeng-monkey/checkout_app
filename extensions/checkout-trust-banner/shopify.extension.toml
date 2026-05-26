@@ -21,12 +21,6 @@ default_placement = "ORDER_SUMMARY4"
 api_access = true
 
 [extensions.settings]
-[[extensions.settings.fields]]
-key = "carousel_title"
-type = "single_line_text_field"
-name = "Carousel Title"
-description = "Title for the carousel section"
-
 # Carousel Items (3 items)
 [[extensions.settings.fields]]
 key = "carousel_item_1_title"

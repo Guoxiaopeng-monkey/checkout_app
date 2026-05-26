@@ -7,47 +7,92 @@ export default async () => {
 };
 
 const AUTO_PLAY_INTERVAL_MS = 4000;
+const STAR_SIZE_PX = 16;
+const TRUST_ICON_SIZE_PX = 32;
+
+/**
+ * Icon URLs used by <s-image>.
+ *
+ * Source SVG files live in ./assets/ (colors already baked in: stars=#F2B440, trust icons=#F47C20).
+ * Shopify does NOT host static assets bundled with extensions, so we must point to an external CDN.
+ *
+ * Steps to switch to your own Shopify Files hosting:
+ *   1. In Shopify admin → Content → Files → upload all 8 SVGs from ./assets/
+ *   2. Click each uploaded file, copy its `https://cdn.shopify.com/...` URL
+ *   3. Replace the 8 URLs below
+ *   4. Run `shopify app deploy`
+ *
+ * The current values use Iconify CDN (public, free, CORS-open) as a working fallback
+ * so the extension renders correctly out of the box before you finish self-hosting.
+ */
+const ICON_URLS = {
+  starFilled: 'https://api.iconify.design/mdi/star.svg?color=%23F2B440',
+  starOutline: 'https://api.iconify.design/mdi/star-outline.svg?color=%23F2B440',
+  lock: 'https://api.iconify.design/mdi/lock.svg?color=%23F47C20',
+  shield: 'https://api.iconify.design/mdi/shield-check.svg?color=%23F47C20',
+  truck: 'https://api.iconify.design/mdi/truck.svg?color=%23F47C20',
+  creditcard: 'https://api.iconify.design/mdi/credit-card-outline.svg?color=%23F47C20',
+  return: 'https://api.iconify.design/mdi/keyboard-return.svg?color=%23F47C20',
+  support: 'https://api.iconify.design/mdi/headset.svg?color=%23F47C20',
+};
+
+function getStarUrl(filled) {
+  return filled ? ICON_URLS.starFilled : ICON_URLS.starOutline;
+}
+
+function getTrustIconUrl(name) {
+  return ICON_URLS[name] || ICON_URLS.lock;
+}
 
 function StarRating({rating}) {
   return (
     <s-stack direction="inline" gap="none" alignItems="center">
-      {[1, 2, 3, 4, 5].map((star) => (
-        <s-icon
-          key={star}
-          type={star <= rating ? 'star-filled' : 'star'}
-          size="small"
-          tone="warning"
-        />
-      ))}
+      {[1, 2, 3, 4, 5].map((star) => {
+        const filled = star <= rating;
+        return (
+          <s-box key={star} inlineSize={`${STAR_SIZE_PX}px`}>
+            <s-image
+              src={getStarUrl(filled)}
+              alt={filled ? 'filled star' : 'empty star'}
+              inlineSize="fill"
+              aspectRatio="1/1"
+              loading="eager"
+            />
+          </s-box>
+        );
+      })}
     </s-stack>
   );
 }
 
 function TrustIcon({iconName, text}) {
-  const iconMap = {
-    lock: 'lock',
-    shield: 'lock',
-    truck: 'truck',
-    creditcard: 'credit-card',
-    return: 'return',
-    support: 'question-circle',
-  };
-
   return (
     <s-stack gap="small" alignItems="center">
-      <s-icon type={iconMap[iconName] || 'info'} size="base" tone="warning" />
-      <s-text type="small">{text}</s-text>
+      <s-box inlineSize={`${TRUST_ICON_SIZE_PX}px`}>
+        <s-image
+          src={getTrustIconUrl(iconName)}
+          alt={iconName}
+          inlineSize="fill"
+          aspectRatio="1/1"
+          loading="eager"
+        />
+      </s-box>
+      <s-paragraph textAlign="center">
+        <s-text type="small">{text}</s-text>
+      </s-paragraph>
     </s-stack>
   );
 }
 
 function CarouselItem({title, description, rating}) {
   return (
-    <s-box padding="base" border="base" borderRadius="base">
+    <s-box padding="base" border="none" borderRadius="base">
       <s-stack gap="base">
         <s-heading>{title}</s-heading>
         <StarRating rating={rating} />
-        <s-text>{description}</s-text>
+        <s-paragraph>
+          <s-text type="offset">{description}</s-text>
+        </s-paragraph>
       </s-stack>
     </s-box>
   );
@@ -58,7 +103,6 @@ function Extension() {
 
   const settings = shopify.settings?.value ?? {};
 
-  const carouselTitle = settings.carousel_title || '';
   const carouselItems = [
     {
       title: settings.carousel_item_1_title || 'Item 1',
@@ -102,8 +146,6 @@ function Extension() {
 
   return (
     <s-stack gap="base">
-      {carouselTitle ? <s-heading>{carouselTitle}</s-heading> : null}
-
       <CarouselItem {...carouselItems[currentIndex]} />
 
       <s-box padding="base" border="base" borderRadius="base">
