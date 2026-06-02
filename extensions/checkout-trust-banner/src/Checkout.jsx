@@ -32,7 +32,7 @@ const ICON_URLS = {
   shield: 'https://api.iconify.design/mdi/shield-check.svg?color=%23F47C20',
   truck: 'https://api.iconify.design/mdi/truck.svg?color=%23F47C20',
   creditcard: 'https://api.iconify.design/mdi/credit-card-outline.svg?color=%23F47C20',
-  return: 'https://api.iconify.design/mdi/cash-refund.svg?color=%23F47C20',
+  return: 'https://api.iconify.design/mdi/arrow-u-left-top.svg?color=%23F47C20',
   support: 'https://api.iconify.design/mdi/headset.svg?color=%23F47C20',
 };
 
