@@ -6,7 +6,7 @@ export default async () => {
   render(<Extension />, document.body);
 };
 
-const AUTO_PLAY_INTERVAL_MS = 4000;
+const AUTO_PLAY_INTERVAL_MS = 7000;
 const STAR_SIZE_PX = 16;
 const TRUST_ICON_SIZE_PX = 32;
 
@@ -32,7 +32,7 @@ const ICON_URLS = {
   shield: 'https://api.iconify.design/mdi/shield-check.svg?color=%23F47C20',
   truck: 'https://api.iconify.design/mdi/truck.svg?color=%23F47C20',
   creditcard: 'https://api.iconify.design/mdi/credit-card-outline.svg?color=%23F47C20',
-  return: 'https://api.iconify.design/mdi/keyboard-return.svg?color=%23F47C20',
+  return: 'https://api.iconify.design/mdi/cash-refund.svg?color=%23F47C20',
   support: 'https://api.iconify.design/mdi/headset.svg?color=%23F47C20',
 };
 

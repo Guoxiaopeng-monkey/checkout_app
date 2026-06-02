@@ -25,13 +25,16 @@ function Extension() {
   }
 
   return (
-    <s-image
-      src={bannerImageUrl}
-      alt="Checkout banner"
-      inlineSize="fill"
-      aspectRatio={aspectRatio}
-      objectFit="contain"
-      loading="eager"
-    />
+    <s-box padding="none" inlineSize="fill">
+      <s-image
+        src={bannerImageUrl}
+        alt="Checkout banner"
+        inlineSize="fill"
+        aspectRatio={aspectRatio}
+        objectFit="cover"
+        borderRadius="base"
+        loading="eager"
+      />
+    </s-box>
   );
 }
